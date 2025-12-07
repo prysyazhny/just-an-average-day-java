@@ -4,11 +4,59 @@
 package org.example;
 
 public class App {
+    public int maximumUsingForLoop(int[] nums) { 
+        int max = nums[0];
+        for (int num : nums) {
+            if (num > max) max = num;
+        }
+        return max;
+    }
+    public int minimumUsingForLoop(int[] nums) { 
+        int min = nums[0];
+        for (int num : nums) {
+            if (num < min) min = num;
+        }
+        return min;
+    }
+    public int sumUsingForLoop(int[] nums) { 
+        int sum = 0;
+        for (int num : nums) {
+            sum += num;
+        }
+        return sum;
+    }
+    public int averageUsingForLoop(int[] nums) { 
+        return sumUsingForLoop(nums) / nums.length;
+    }
+    public int maximumUsingStream(int[] nums) { 
+        return java.util.Arrays.stream(nums).max().orElse(Integer.MIN_VALUE);
+    }
+    public int minimumUsingStream(int[] nums) { 
+        return java.util.Arrays.stream(nums).min().orElse(Integer.MAX_VALUE);
+    }
+    public int sumUsingStream(int[] nums) { 
+        return java.util.Arrays.stream(nums).sum();
+    }
+    public int averageUsingStream(int[] nums) { 
+        return (int) java.util.Arrays.stream(nums).average().orElse(0);
+    }
+
     public String getGreeting() {
         return "Hello World!";
     }
 
     public static void main(String[] args) {
-        System.out.println(new App().getGreeting());
+        App app = new App();
+        System.out.println(app.getGreeting());
+
+        int[] testArray = {1, 2, 3, 4, 5};
+        System.out.println("Max (For Loop): " + app.maximumUsingForLoop(testArray));
+        System.out.println("Min (For Loop): " + app.minimumUsingForLoop(testArray));
+        System.out.println("Sum (For Loop): " + app.sumUsingForLoop(testArray));
+        System.out.println("Avg (For Loop): " + app.averageUsingForLoop(testArray));
+        System.out.println("Max (Stream): " + app.maximumUsingStream(testArray));
+        System.out.println("Min (Stream): " + app.minimumUsingStream(testArray));
+        System.out.println("Sum (Stream): " + app.sumUsingStream(testArray));
+        System.out.println("Avg (Stream): " + app.averageUsingStream(testArray));
     }
 }

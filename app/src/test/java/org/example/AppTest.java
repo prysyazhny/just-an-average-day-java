@@ -4,11 +4,161 @@
 package org.example;
 
 import org.junit.jupiter.api.Test;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class AppTest {
-    @Test void appHasAGreeting() {
+
+    @Test
+    void appHasAGreeting() {
         App classUnderTest = new App();
         assertNotNull(classUnderTest.getGreeting(), "app should have a greeting");
+        assertEquals("Hello World!", classUnderTest.getGreeting());
+    }
+
+    @Test
+    void maximumUsingForLoop_regularNumbers() {
+        App app = new App();
+        assertEquals(9, app.maximumUsingForLoop(new int[]{1, 3, 9, 2, 5}));
+    }
+
+    @Test
+    void maximumUsingForLoop_negativeNumbers() {
+        App app = new App();
+        assertEquals(-1, app.maximumUsingForLoop(new int[]{-10, -5, -1, -7}));
+    }
+
+    @Test
+    void maximumUsingForLoop_singleElement() {
+        App app = new App();
+        assertEquals(42, app.maximumUsingForLoop(new int[]{42}));
+    }
+
+    @Test
+    void maximumUsingForLoop_emptyArrayThrows() {
+        App app = new App();
+        assertThrows(ArrayIndexOutOfBoundsException.class, () -> app.maximumUsingForLoop(new int[]{}));
+    }
+
+    @Test
+    void minimumUsingForLoop_regularNumbers() {
+        App app = new App();
+        assertEquals(1, app.minimumUsingForLoop(new int[]{4, 6, 1, 9, 2}));
+    }
+
+    @Test
+    void minimumUsingForLoop_negativeNumbers() {
+        App app = new App();
+        assertEquals(-10, app.minimumUsingForLoop(new int[]{-1, -5, -10, -3}));
+    }
+
+    @Test
+    void minimumUsingForLoop_singleElement() {
+        App app = new App();
+        assertEquals(7, app.minimumUsingForLoop(new int[]{7}));
+    }
+
+    @Test
+    void minimumUsingForLoop_emptyArrayThrows() {
+        App app = new App();
+        assertThrows(ArrayIndexOutOfBoundsException.class, () -> app.minimumUsingForLoop(new int[]{}));
+    }
+
+    @Test
+    void sumUsingForLoop_regularNumbers() {
+        App app = new App();
+        assertEquals(15, app.sumUsingForLoop(new int[]{1, 2, 3, 4, 5}));
+    }
+
+    @Test
+    void sumUsingForLoop_withNegatives() {
+        App app = new App();
+        assertEquals(0, app.sumUsingForLoop(new int[]{5, -2, -3}));
+    }
+
+    @Test
+    void sumUsingForLoop_emptyArray() {
+        App app = new App();
+        assertEquals(0, app.sumUsingForLoop(new int[]{}));
+    }
+
+    @Test
+    void averageUsingForLoop_emptyArrayThrows() {
+        App app = new App();
+        assertThrows(ArithmeticException.class, () -> app.averageUsingForLoop(new int[]{}));
+    }
+
+    @Test
+    void maximumUsingStream_regularNumbers() {
+        App app = new App();
+        assertEquals(10, app.maximumUsingStream(new int[]{2, 10, 3}));
+    }
+
+    @Test
+    void maximumUsingStream_withNegatives() {
+        App app = new App();
+        assertEquals(-1, app.maximumUsingStream(new int[]{-5, -1, -9}));
+    }
+
+    @Test
+    void maximumUsingStream_emptyArrayOrElseMinValue() {
+        App app = new App();
+        assertEquals(Integer.MIN_VALUE, app.maximumUsingStream(new int[]{}));
+    }
+
+    @Test
+    void minimumUsingStream_regularNumbers() {
+        App app = new App();
+        assertEquals(2, app.minimumUsingStream(new int[]{9, 2, 5, 7}));
+    }
+
+    @Test
+    void minimumUsingStream_withNegatives() {
+        App app = new App();
+        assertEquals(-8, app.minimumUsingStream(new int[]{-1, -8, -3}));
+    }
+
+    @Test
+    void minimumUsingStream_emptyArrayOrElseMaxValue() {
+        App app = new App();
+        assertEquals(Integer.MAX_VALUE, app.minimumUsingStream(new int[]{}));
+    }
+
+    @Test
+    void sumUsingStream_regularNumbers() {
+        App app = new App();
+        assertEquals(6, app.sumUsingStream(new int[]{1, 2, 3}));
+    }
+
+    @Test
+    void sumUsingStream_emptyArrayIsZero() {
+        App app = new App();
+        assertEquals(0, app.sumUsingStream(new int[]{}));
+    }
+
+    @Test
+    void averageUsingStream_singleElement() {
+        App app = new App();
+        assertEquals(7, app.averageUsingStream(new int[]{7}));
+    }
+
+    @Test
+    void averageUsingStream_emptyArrayIsZero() {
+        App app = new App();
+        assertEquals(0, app.averageUsingStream(new int[]{}));
+    }
+
+    @Test
+    void handlesDuplicatesCorrectly() {
+        App app = new App();
+        int[] nums = {5, 5, 5, 5};
+        assertEquals(5, app.maximumUsingForLoop(nums));
+        assertEquals(5, app.minimumUsingForLoop(nums));
+        assertEquals(20, app.sumUsingForLoop(nums));
+        assertEquals(5, app.averageUsingForLoop(nums));
+        assertEquals(5, app.maximumUsingStream(nums));
+        assertEquals(5, app.minimumUsingStream(nums));
+        assertEquals(20, app.sumUsingStream(nums));
+        assertEquals(5, app.averageUsingStream(nums));
     }
 }
